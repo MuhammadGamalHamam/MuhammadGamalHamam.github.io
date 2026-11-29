@@ -134,9 +134,12 @@
     statusEl.className = "form-status " + (ok ? "success" : "error");
   }
   function showSuccess() {
-    if (form) form.style.display = "none";
-    var card = document.getElementById("form-success");
-    if (card) card.classList.add("show");
+    if (!form) return;
+    form.classList.add("sent");
+    if (submitBtn) { submitBtn.textContent = "\u2713 Message sent"; submitBtn.classList.add("sent"); }
+    setStatus("Thanks! I'll get back to you soon.", true);
+    var again = document.getElementById("send-another");
+    if (again) again.classList.add("show");
   }
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -178,29 +181,27 @@
       window.location.href = mailto;
       setStatus("Form did not send (" + reason + "). Your mail app has opened with the message ready — just press Send.", false);
     }).finally(function () {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; }
+      if (submitBtn && !(form && form.classList.contains("sent"))) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; }
     });
   });
 
-  /* ---------- Thank-you return: ?sent=1 shows the success card ---------- */
+  /* ---------- Thank-you return: ?sent=1 shows the sent state ---------- */
   try {
     if (new URLSearchParams(window.location.search).get("sent") === "1") {
-      if (form) form.style.display = "none";
-      var card = document.getElementById("form-success");
-      if (card) card.classList.add("show");
+      showSuccess();
       var cf = document.getElementById("contact");
       if (cf) cf.scrollIntoView();
       window.history.replaceState({}, "", window.location.pathname + window.location.hash);
     }
   } catch (e) {}
 
-  /* ---------- Success card: "Send another message" restores the form ---------- */
+  /* ---------- "Send another message" restores the form ---------- */
   var againBtn = document.getElementById("send-another");
   if (againBtn) againBtn.addEventListener("click", function () {
-    var card = document.getElementById("form-success");
-    if (card) card.classList.remove("show");
-    if (form) { form.style.display = ""; form.reset(); }
+    if (form) { form.classList.remove("sent"); form.reset(); }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; submitBtn.classList.remove("sent"); }
     if (statusEl) { statusEl.textContent = ""; statusEl.className = "form-status"; }
+    againBtn.classList.remove("show");
   });
 
   /* ---------- Footer year ---------- */
