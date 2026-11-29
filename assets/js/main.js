@@ -16,11 +16,13 @@
     if (pre) pre.classList.add("done");
   }, 3000);
 
-  /* ---------- Theme: dark / light, remembered ---------- */
+  /* ---------- Theme: dark / light — default follows the browser, remembered after ---------- */
   var moodBtn = document.getElementById("color-mood");
   var aboutImg = document.getElementById("aboutImage");
   function applyTheme(theme) {
     body.setAttribute("data-theme", theme);
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f8fafc" : "#070b12");
     if (aboutImg) aboutImg.src = theme === "light"
       ? "assets/img/light_illustration.svg"
       : "assets/img/dark_illustration.svg";
@@ -28,7 +30,11 @@
   }
   var saved = null;
   try { saved = localStorage.getItem("MG-Theme"); } catch (e) { /* ignore */ }
-  applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
+  var preferred = "dark";
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) preferred = "light";
+  } catch (e) { /* ignore */ }
+  applyTheme(saved === "light" || saved === "dark" ? saved : preferred);
   if (moodBtn) moodBtn.addEventListener("click", function () {
     applyTheme(body.getAttribute("data-theme") === "light" ? "dark" : "light");
   });
@@ -65,6 +71,20 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  /* Keep the back-to-top arrow visible at all times, but lift it above
+     the footer whenever the footer is on screen, so the arrow and the
+     footer icons never cover each other. */
+  var footerEl = document.getElementById("footer");
+  function moveTopBtn() {
+    if (!topBtn || !footerEl) return;
+    var f = footerEl.getBoundingClientRect();
+    var visible = window.innerHeight - f.top; /* footer height on screen */
+    topBtn.style.bottom = (visible > 0 ? visible + 15 : 15) + "px";
+  }
+  window.addEventListener("scroll", moveTopBtn, { passive: true });
+  window.addEventListener("resize", moveTopBtn);
+  moveTopBtn();
+
   /* ---------- Typed hero (vanilla, replaces Typed.js) ---------- */
   var typedEl = document.querySelector(".typed");
   if (typedEl) {
@@ -79,6 +99,10 @@
       else { ci += deleting ? -1 : 1; }
       setTimeout(tick, delay);
     })();
+    /* Language switch restarts the ticker with translated role names. */
+    window.__setTypedItems = function (list) {
+      if (Array.isArray(list) && list.length) { items = list; ti = 0; ci = 0; deleting = false; }
+    };
   }
 
   /* ---------- Reveal on scroll + skill bars (replaces AOS + Waypoints) ---------- */
@@ -105,24 +129,10 @@
         item.classList.toggle("hidden", !show);
       });
     });
-  });
-
-  /* ---------- Lightbox (replaces Venobox) ---------- */
-  var lightbox = document.getElementById("lightbox");
-  var lightboxImg = document.getElementById("lightbox-img");
-  var lightboxClose = document.getElementById("lightbox-close");
-  function closeLightbox() { if (lightbox) lightbox.classList.remove("open"); }
-  document.querySelectorAll(".portfolio-wrap img").forEach(function (img) {
-    img.addEventListener("click", function () {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = img.getAttribute("data-full") || img.src;
-      lightboxImg.alt = img.alt || "";
-      lightbox.classList.add("open");
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); btn.click(); }
     });
   });
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
 
   /* ---------- Contact form: validate + Google Apps Script web app via fetch (emails Muhammad.gamal.hamam@outlook.com; hidden-iframe fallback if fetch fails) ---------- */
   var form = document.getElementById("contact-form");
@@ -133,11 +143,20 @@
     statusEl.textContent = msg;
     statusEl.className = "form-status " + (ok ? "success" : "error");
   }
+  /* Translated form texts (via the i18n.js hook; English fallback if it is missing). */
+  function formTexts() {
+    if (typeof window.__formTexts === "function") return window.__formTexts();
+    return { required: "All fields are required.", name: "Please enter at least 4 characters for your name.", email: "Please enter a correct email address.", sending: "Sending\u2026", sendFailed: "Form did not send ({reason}). Your mail app has opened with the message ready \u2014 just press Send.", send: "Send Message" };
+  }
   function showSuccess() {
     if (!form) return;
     form.classList.add("sent");
-    if (submitBtn) { submitBtn.textContent = "\u2713 Message sent"; submitBtn.classList.add("sent"); }
-    setStatus("Thanks! I'll get back to you soon.", true);
+    var sent = (typeof window.__sentTexts === "function") ? window.__sentTexts() : null;
+    if (submitBtn) { submitBtn.textContent = sent ? sent.sent : "✓ Message sent"; submitBtn.classList.add("sent"); }
+    if (statusEl) {
+      statusEl.innerHTML = sent ? sent.thanks : "<span class=\"sent-check\">✓</span> Thanks! I’ll be in touch soon.";
+      statusEl.className = "form-status success";
+    }
     var again = document.getElementById("send-another");
     if (again) again.classList.add("show");
   }
@@ -147,10 +166,10 @@
     var email = document.getElementById("email").value.trim();
     var subject = document.getElementById("subject").value.trim();
     var message = document.getElementById("message").value.trim();
-    if (!name || !email || !subject || !message) return setStatus("All fields are required.", false);
-    if (name.length < 4) return setStatus("Please enter at least 4 characters for your name.", false);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus("Please enter a correct email address.", false);
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending…"; }
+    if (!name || !email || !subject || !message) return setStatus(formTexts().required, false);
+    if (name.length < 4) return setStatus(formTexts().name, false);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus(formTexts().email, false);
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = formTexts().sending; }
     fetch(form.action, {
       method: "POST",
       body: new FormData(form),
@@ -179,27 +198,17 @@
       var reason = (err && err.message) ? err.message : "network error";
       var mailto = "mailto:Muhammad.gamal.hamam@outlook.com?subject=" + encodeURIComponent(subject + " — from " + name) + "&body=" + encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
       window.location.href = mailto;
-      setStatus("Form did not send (" + reason + "). Your mail app has opened with the message ready — just press Send.", false);
+      setStatus(formTexts().sendFailed.replace("{reason}", reason), false);
     }).finally(function () {
-      if (submitBtn && !(form && form.classList.contains("sent"))) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; }
+      if (submitBtn && !(form && form.classList.contains("sent"))) { submitBtn.disabled = false; submitBtn.textContent = formTexts().send; }
     });
   });
-
-  /* ---------- Thank-you return: ?sent=1 shows the sent state ---------- */
-  try {
-    if (new URLSearchParams(window.location.search).get("sent") === "1") {
-      showSuccess();
-      var cf = document.getElementById("contact");
-      if (cf) cf.scrollIntoView();
-      window.history.replaceState({}, "", window.location.pathname + window.location.hash);
-    }
-  } catch (e) {}
 
   /* ---------- "Send another message" restores the form ---------- */
   var againBtn = document.getElementById("send-another");
   if (againBtn) againBtn.addEventListener("click", function () {
     if (form) { form.classList.remove("sent"); form.reset(); }
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; submitBtn.classList.remove("sent"); }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = formTexts().send; submitBtn.classList.remove("sent"); }
     if (statusEl) { statusEl.textContent = ""; statusEl.className = "form-status"; }
     againBtn.classList.remove("show");
   });
@@ -225,3 +234,14 @@
     });
   }, { threshold: 0.5 });
   counters.forEach(function (el) { cio.observe(el); });
+
+  /* ---------- Scroll progress bar ---------- */
+  var prog = document.getElementById("scroll-progress");
+  function setProg() {
+    if (!prog) return;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", setProg, { passive: true });
+  setProg();
