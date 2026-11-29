@@ -124,7 +124,7 @@
   if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
 
-  /* ---------- Contact form: validate + FormSubmit AJAX endpoint via fetch (free, no account; file:// pages are rejected by FormSubmit, use a web server) ---------- */
+  /* ---------- Contact form: validate + Google Apps Script web app via fetch (emails Muhammad.gamal.hamam@outlook.com; hidden-iframe fallback if fetch fails) ---------- */
   var form = document.getElementById("contact-form");
   var statusEl = document.getElementById("form-status");
   var submitBtn = document.getElementById("submit-btn");
@@ -148,7 +148,7 @@
       body: new FormData(form),
       headers: { "Accept": "application/json" }
     }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); }).then(function (r) {
-      if (!r.ok || (r.data && r.data.success === "false")) throw new Error((r.data && r.data.message) || "FormSubmit error");
+      if (!r.ok || !r.data || r.data.result !== "success") throw new Error((r.data && (r.data.message || r.data.error)) || "Apps Script error");
       setStatus("Your message has been sent. Thank you!", true);
       form.reset();
     }).catch(function (err) {
@@ -158,11 +158,17 @@
       // is never blocked that way. Switch to the non-AJAX endpoint so the
       // visitor lands on FormSubmit's thank-you page, then submit for real.
       // (form.submit() bypasses this submit listener, so it will not loop.)
-      if (err && err.message && err.message.indexOf("Failed to fetch") !== -1) {
-        form.action = "https://formsubmit.co/Muhammad.gamal.hamam@outlook.com";
-        setStatus("Sending via the browser instead…", true);
-        form.submit();
-        return;
+      if (err) {
+        // fetch failed or the script's redirect could not be read: send the form
+        // the classic way into a hidden iframe, so the page never navigates away.
+        // The Apps Script emails the message server-side before responding.
+        var frame = document.getElementById("form-target");
+        if (frame) {
+          frame.onload = function () { setStatus("Your message has been sent. Thank you!", true); form.reset(); };
+          form.target = "form-target";
+          form.submit();
+          return;
+        }
       }
       var reason = (err && err.message) ? err.message : "network error";
       var mailto = "mailto:Muhammad.gamal.hamam@outlook.com?subject=" + encodeURIComponent(subject + " — from " + name) + "&body=" + encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
