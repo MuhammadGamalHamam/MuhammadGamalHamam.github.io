@@ -133,6 +133,11 @@
     statusEl.textContent = msg;
     statusEl.className = "form-status " + (ok ? "success" : "error");
   }
+  function showSuccess() {
+    if (form) form.style.display = "none";
+    var card = document.getElementById("form-success");
+    if (card) card.classList.add("show");
+  }
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = document.getElementById("name").value.trim();
@@ -149,22 +154,20 @@
       headers: { "Accept": "application/json" }
     }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); }).then(function (r) {
       if (!r.ok || !r.data || r.data.result !== "success") throw new Error((r.data && (r.data.message || r.data.error)) || "Apps Script error");
-      setStatus("Your message has been sent. Thank you!", true);
       form.reset();
+      showSuccess();
     }).catch(function (err) {
-      // "Failed to fetch" happens when the page is opened by double-click
-      // (file://): some browsers block fetch() from a file origin entirely.
-      // Fall back to a plain browser form submission — a normal POST navigation
-      // is never blocked that way. Switch to the non-AJAX endpoint so the
-      // visitor lands on FormSubmit's thank-you page, then submit for real.
-      // (form.submit() bypasses this submit listener, so it will not loop.)
+      // fetch() can fail when the page is opened by double-click (file://)
+      // or when the script's redirect cannot be read: fall back to a plain
+      // form submission into the hidden iframe (form.submit() bypasses this
+      // submit listener, so it will not loop).
       if (err) {
         // fetch failed or the script's redirect could not be read: send the form
         // the classic way into a hidden iframe, so the page never navigates away.
         // The Apps Script emails the message server-side before responding.
         var frame = document.getElementById("form-target");
         if (frame) {
-          frame.onload = function () { setStatus("Your message has been sent. Thank you!", true); form.reset(); };
+          frame.onload = function () { form.reset(); showSuccess(); };
           form.target = "form-target";
           form.submit();
           return;
@@ -179,17 +182,26 @@
     });
   });
 
-  /* ---------- Thank-you return: after a plain (non-AJAX) submission FormSubmit
-     redirects back to ?sent=1 — show the success message on our own page ---------- */
+  /* ---------- Thank-you return: ?sent=1 shows the success card ---------- */
   try {
     if (new URLSearchParams(window.location.search).get("sent") === "1") {
-      var se = document.getElementById("form-status");
-      if (se) { se.textContent = "Your message has been sent. Thank you!"; se.className = "form-status success"; }
+      if (form) form.style.display = "none";
+      var card = document.getElementById("form-success");
+      if (card) card.classList.add("show");
       var cf = document.getElementById("contact");
       if (cf) cf.scrollIntoView();
       window.history.replaceState({}, "", window.location.pathname + window.location.hash);
     }
   } catch (e) {}
+
+  /* ---------- Success card: "Send another message" restores the form ---------- */
+  var againBtn = document.getElementById("send-another");
+  if (againBtn) againBtn.addEventListener("click", function () {
+    var card = document.getElementById("form-success");
+    if (card) card.classList.remove("show");
+    if (form) { form.style.display = ""; form.reset(); }
+    if (statusEl) { statusEl.textContent = ""; statusEl.className = "form-status"; }
+  });
 
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById("year");
