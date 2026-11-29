@@ -335,13 +335,7 @@
             <div class="info-item"><h4>Email</h4><p><a href="mailto:Muhammad.gamal.hamam@outlook.com">Muhammad.gamal.hamam@outlook.com</a></p></div>
             <div class="info-item"><h4>Call</h4><p><a href="tel:+201555333183">+20 155 533 3183</a><br /><a href="tel:+201040799977">+20 104 079 9977</a></p></div>
           </div>
-          <form action="https://formsubmit.co/ajax/Muhammad.gamal.hamam@outlook.com" method="post" id="contact-form" novalidate>
-            <input type="hidden" name="_subject" value="New message from your portfolio" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_autoresponse" value="Thank you for your message. I will get back to you soon. - Muhammad Gamal" />
-            <input type="hidden" name="_next" value="https://muhammadgamalhamam.github.io/?sent=1" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <form action="https://script.google.com/macros/s/AKfycbz4gzuR0h4wEll74gq6TYCVWXApNHjKBeF9FlzmeTC9aEnl5J-MDjrTkuIbjR37A3Yxzg/exec" method="post" id="contact-form" novalidate>
             <div class="form-row">
               <input type="text" name="name" id="name" placeholder="Your Name" required minlength="4" autocomplete="name" />
               <input type="email" name="email" id="email" placeholder="Your Email" required autocomplete="email" />
@@ -350,6 +344,7 @@
             <textarea name="message" id="message" rows="5" placeholder="Message" required></textarea>
             <div class="text-center"><button type="submit" id="submit-btn">Send Message</button></div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <iframe name="form-target" id="form-target" style="display:none" title="form submission"></iframe>
           </form>
         </div>
       </div>
