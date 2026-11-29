@@ -248,3 +248,22 @@ body[data-theme="light"] #color-mood .ico-sun { display: none; }
 #contact-form.sent input, #contact-form.sent textarea { opacity: .45; pointer-events: none; }
 .send-another { display: none; background: none; border: none; padding: 0; margin: 6px auto 0; color: var(--primary-color); font-size: 14px; font-weight: 600; cursor: pointer; }
 .send-another.show { display: block; }
+
+/* ---------- Responsive polish: every screen, incl. small phones ---------- */
+html, body { overflow-x: hidden; }
+#hero { min-height: 100vh; min-height: 100svh; }
+@media (max-width: 991px) { #header { overflow-y: auto; } }
+@media (max-width: 768px) {
+  #contact-form input, #contact-form textarea { font-size: 16px; } /* stops iOS auto-zoom on focus */
+}
+@media (max-width: 900px) { .case-card img { height: 220px; } }
+@media (max-width: 576px) {
+  section { padding: 44px 0; }
+  #hero h1 { font-size: clamp(34px, 10vw, 42px); }
+  .case-body { padding: 20px; }
+  .download-resume { width: min(260px, 100%); }
+  #contact-form button[type="submit"] { width: 100%; padding: 12px 20px; }
+  .about-grid li.phone-item { flex-wrap: wrap; }
+}
+/* Long emails / URLs must never force horizontal scroll */
+.about-grid li a, .contact .info-item p a { overflow-wrap: anywhere; }
