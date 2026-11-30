@@ -1,18 +1,18 @@
-/* Muhammad Gamal — Portfolio. No Bootstrap, no jQuery: pure CSS + vanilla JS.
-   All local files exist under assets/ — nothing is loaded from a missing vendor folder. */
+/* Muhammad Gamal | Portfolio. No Bootstrap, no jQuery: pure CSS + vanilla JS.
+   All local files exist under assets/. Nothing is loaded from a missing vendor folder. */
 [data-theme="light"] {
   --primary-color: #0b5ed7; --secondary-color: #0066d6; --on-primary: #fff;
   --background-color: #f8fafc; --text-color: #1e293b; --muted-color: #5b6b7c;
   --shadow-color: rgba(15, 23, 42, .08);
   --header-main-color: #0f172a;
   --header-second: #333; --nav-background: #f0f0f0; --nav-color: var(--on-primary);
-  --nav-icon-color: #45505b; --menu-border: #e6e9ec;
+  --nav-icon-color: var(--primary-color);
   --section-title-before: #cbd5e1; --about-title: #0563bb;
   --progressbar-background: #e2e8f0; --resume-year: #f7f8f9;
   --resume-circle-background: #fff;
   --contact-info-background: #eef7ff; --contact-info-p: #5b6b7c;
   --contact-form-background: #fff; --contact-form-color: #272829;
-  --contact-form-border: #ccc; --contact-form-border-focus: #75bcff;
+  --contact-form-border: #ccc;
   --footer-background: #f7f8f9; --card-background: #fff; --card-border: #e6e9ec;
   --hero-gradient: linear-gradient(135deg, #eaf3fb 0%, #d6e9f8 55%, #cfe4f7 100%);
 }
@@ -22,13 +22,13 @@
   --shadow-color: rgba(0, 0, 0, .45);
   --header-main-color: #ffa600;
   --header-second: #ccc; --nav-background: #161b22; --nav-color: var(--on-primary);
-  --nav-icon-color: #ffa600; --menu-border: #555;
+  --nav-icon-color: #ffa600;
   --section-title-before: #ddd; --about-title: #ffa600;
   --progressbar-background: #2a3441; --resume-year: #161b22;
   --resume-circle-background: #0d1117;
   --contact-info-background: #161b22; --contact-info-p: #9aa7b5;
   --contact-form-background: #0d1117; --contact-form-color: #f4f4f4;
-  --contact-form-border: #3a3a3a; --contact-form-border-focus: #714a00;
+  --contact-form-border: #3a3a3a;
   --footer-background: #0d1117; --card-background: #0d1117; --card-border: #1f2733;
   --hero-gradient: linear-gradient(135deg, #06090f 0%, #101a2a 55%, #1a2c47 100%);
 }
@@ -48,7 +48,7 @@ section { padding: 48px 0; overflow: hidden; }
 .section-title h2::after { content: ""; position: absolute; width: 56px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); bottom: 0; left: calc(50% - 28px); }
 .section-title p { margin: 0; font-size: 17px; color: var(--muted-color); }
 
-/* Header / side nav — separate pills, no containing box */
+/* Header / side nav: separate pills, no containing box */
 #header { position: fixed; top: 0; left: 0; bottom: 0; z-index: 999; display: flex; align-items: center; padding: 15px 15px 15px 0; transition: left .4s, right .4s; }
 .nav-menu ul { margin: 0; padding: 0; list-style: none; }
 .nav-menu li { margin-bottom: 8px; }
@@ -59,8 +59,15 @@ section { padding: 48px 0; overflow: hidden; }
 .nav-menu a:hover .nav-ico svg, .nav-menu .active > a .nav-ico svg { transform: scale(1.08); }
 .nav-menu .nav-ico svg { transition: transform .25s ease; }
 .nav-menu a:hover, .nav-menu .active > a { color: var(--nav-color); background: var(--primary-color); }
+/* No light-blue flash when tapping a menu item: the rectangle was the browser's
+   own tap highlight / focus ring, not a site color (that is why it looked the
+   same in both themes). Keyboard users still get a clear ring, pill-shaped
+   and in the theme color, following the link's rounded shape. */
+.nav-menu a, #color-mood, #lang-toggle, .mobile-nav-toggle { -webkit-tap-highlight-color: transparent; tap-highlight-color: transparent; }
+.nav-menu a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.nav-menu a:focus:not(:focus-visible) { outline: none; }
 .nav-logo { display: none; }
-.mobile-nav-toggle { display: none; position: fixed; right: 15px; top: 15px; z-index: 1001; border: 0; background: var(--nav-background); color: var(--header-main-color); width: 48px; height: 48px; border-radius: 50%; cursor: pointer; align-items: center; justify-content: center; box-shadow: 0 4px 16px var(--shadow-color); }
+.mobile-nav-toggle { display: none; position: fixed; right: 15px; top: 15px; z-index: 1001; border: 0; background: var(--nav-background); color: var(--nav-icon-color); width: 48px; height: 48px; border-radius: 50%; cursor: pointer; align-items: center; justify-content: center; box-shadow: 0 4px 16px var(--shadow-color); }
 .mobile-nav-toggle svg { width: 24px; height: 24px; }
 .mobile-nav-toggle .ico-close { display: none; }
 body.mobile-nav-active .mobile-nav-toggle .ico-close { display: block; }
@@ -91,7 +98,7 @@ body.mobile-nav-active .mobile-nav-toggle .ico-menu { display: none; }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-/* Hero — gradient, no header.jpg dependency */
+/* Hero: gradient, no header.jpg dependency */
 #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: var(--hero-gradient); position: relative; padding-left: 0; overflow: hidden; }
 #hero::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--primary-color) 0%, transparent 65%); opacity: .14; pointer-events: none; }
 @media (min-width: 992px) { #hero { padding-left: 160px; } }
