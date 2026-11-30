@@ -1,6 +1,6 @@
-/* Muhammad Gamal — Portfolio. Vanilla JS only, zero dependencies.
+/* Muhammad Gamal | Portfolio. Vanilla JS only, zero dependencies.
    Replaces the old jQuery + Typed + Isotope + Venobox + AOS + Waypoints
-   stack, whose files were never shipped — that is why the old site broke. */
+   stack, whose files were never shipped. That is why the old site broke. */
 (function () {
   "use strict";
   var body = document.body;
@@ -8,7 +8,7 @@
   /* ---------- Render data-driven sections from data.js ---------- */
   /* data.js defines window.SITE_DATA. main.js runs before i18n.js (defer
      order), so the rendered nodes are already in the DOM when i18n applies
-     its translations — the data-i18n attributes below are translated on
+     its translations: the data-i18n attributes below are translated on
      load and again on every language toggle. */
   var DATA = window.SITE_DATA || { projects: [], skills: [], certs: [], testimonials: [] };
   function mkEl(tag, cls, text) {
@@ -36,7 +36,7 @@
         a.setAttribute("data-i18n", "portfolio.view");
         info.appendChild(a);
       } else if (p.status === "client") {
-        var c = mkEl("span", "card-status", "Client project — code private");
+        var c = mkEl("span", "card-status", "Client project (code private)");
         c.setAttribute("data-i18n", "portfolio.clientProject");
         info.appendChild(c);
       } else {
@@ -105,7 +105,7 @@
     if (pre) pre.classList.add("done");
   }, 3000);
 
-  /* ---------- Theme: dark / light — default follows the browser, remembered after ---------- */
+  /* ---------- Theme: dark / light, default follows the browser, remembered after ---------- */
   var moodBtn = document.getElementById("color-mood");
   var aboutImg = document.getElementById("aboutImage");
   function applyTheme(theme) {
@@ -286,7 +286,7 @@
         }
       }
       var reason = (err && err.message) ? err.message : "network error";
-      var mailto = "mailto:Muhammad.gamal.hamam@outlook.com?subject=" + encodeURIComponent(subject + " — from " + name) + "&body=" + encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
+      var mailto = "mailto:Muhammad.gamal.hamam@outlook.com?subject=" + encodeURIComponent(subject + " - from " + name) + "&body=" + encodeURIComponent(message + "\n\n- " + name + " (" + email + ")");
       window.location.href = mailto;
       setStatus(formTexts().sendFailed.replace("{reason}", reason), false);
     }).finally(function () {
