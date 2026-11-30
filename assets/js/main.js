@@ -140,7 +140,7 @@
   });
 
   /* ---------- Active nav item on scroll ---------- */
-  var sections = Array.prototype.slice.call(document.querySelectorAll("main section, #hero"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id], #hero"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-menu a"));
   function setActive() {
     var pos = window.scrollY + 200, current = "hero";
@@ -236,7 +236,7 @@
   /* Translated form texts (via the i18n.js hook; English fallback if it is missing). */
   function formTexts() {
     if (typeof window.__formTexts === "function") return window.__formTexts();
-    return { required: "All fields are required.", name: "Please enter at least 2 characters for your name.", email: "Please enter a correct email address.", sending: "Sending\u2026", sendFailed: "Form did not send ({reason}). Your mail app has opened with the message ready \u2014 just press Send.", send: "Send Message" };
+    return { required: "All fields are required.", name: "Please enter at least 2 characters for your name.", email: "Please enter a correct email address.", sending: "Sending\u2026", sendFailed: "Form did not send ({reason}). Your mail app has opened with the message ready, just press Send.", send: "Send Message" };
   }
   function showSuccess() {
     if (!form) return;
