@@ -17,6 +17,39 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  /* ---------- Projects: 12 at a time, "Show more" reveals the rest ---------- */
+  var PAGE_SIZE = 12;
+  var visibleCount = PAGE_SIZE;
+  var currentFilter = "*";
+  /* Card visual: a real screenshot wins when p.img is set; otherwise the
+     card is a CSS gradient from p.colors (same look as the old SVG
+     placeholders, but no image file is needed to add a project). */
+  function projectVisual(p) {
+    if (p.img) {
+      var img = mkEl("img");
+      img.src = p.img; img.alt = p.alt; img.loading = "lazy";
+      img.width = 700; img.height = 360;
+      return img;
+    }
+    var c = p.colors || ["#141e30", "#355c7d"];
+    var v = mkEl("div", "portfolio-visual");
+    v.style.background = "linear-gradient(135deg, " + c[0] + ", " + c[1] + ")";
+    v.appendChild(mkEl("span", "pv-title", p.title));
+    if (p.short) v.appendChild(mkEl("span", "pv-tech", p.short));
+    return v;
+  }
+  function applyPortfolioVisibility() {
+    var shown = 0, total = 0;
+    document.querySelectorAll(".portfolio-item").forEach(function (item) {
+      var match = currentFilter === "*" || item.classList.contains(currentFilter.replace(".", ""));
+      if (match) total++;
+      var show = match && shown < visibleCount;
+      if (show) shown++;
+      item.classList.toggle("hidden", !show);
+    });
+    var moreBtn = document.getElementById("load-more");
+    if (moreBtn) moreBtn.style.display = shown < total ? "" : "none";
+  }
   function renderProjects() {
     var box = document.getElementById("portfolio-container");
     if (!box) return;
@@ -24,9 +57,7 @@
     DATA.projects.forEach(function (p) {
       var card = mkEl("article", "portfolio-item filter-" + p.cat);
       var wrap = mkEl("div", "portfolio-wrap");
-      var img = mkEl("img");
-      img.src = p.img; img.alt = p.alt; img.loading = "lazy";
-      img.width = 700; img.height = 360;
+      wrap.appendChild(projectVisual(p));
       var info = mkEl("div", "portfolio-info");
       info.appendChild(mkEl("h4", null, p.title));
       info.appendChild(mkEl("p", null, p.tech));
@@ -44,9 +75,10 @@
         s.setAttribute("data-i18n", "portfolio.inDevelopment");
         info.appendChild(s);
       }
-      wrap.appendChild(img); wrap.appendChild(info); card.appendChild(wrap);
+      wrap.appendChild(info); card.appendChild(wrap);
       box.appendChild(card);
     });
+    applyPortfolioVisibility();
   }
   function renderSkills() {
     var box = document.querySelector(".skills-grid");
@@ -93,6 +125,12 @@
     });
   }
   renderProjects(); renderSkills(); renderCerts(); renderTestimonials();
+  /* "Show more" reveals the next 12 projects. */
+  var moreBtn = document.getElementById("load-more");
+  if (moreBtn) moreBtn.addEventListener("click", function () {
+    visibleCount += PAGE_SIZE;
+    applyPortfolioVisibility();
+  });
 
   /* ---------- Preloader ---------- */
   window.addEventListener("load", function () {
@@ -213,11 +251,9 @@
     btn.addEventListener("click", function () {
       document.querySelectorAll("#portfolio-flters li").forEach(function (b) { b.classList.remove("filter-active"); });
       btn.classList.add("filter-active");
-      var filter = btn.getAttribute("data-filter");
-      document.querySelectorAll(".portfolio-item").forEach(function (item) {
-        var show = filter === "*" || item.classList.contains(filter.replace(".", ""));
-        item.classList.toggle("hidden", !show);
-      });
+      currentFilter = btn.getAttribute("data-filter");
+      visibleCount = PAGE_SIZE; /* a new filter starts from the first 12 */
+      applyPortfolioVisibility();
     });
     btn.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); btn.click(); }
