@@ -10,7 +10,7 @@ Live (after deploy): **https://muhammadgamalhamam.github.io/**
 |---|---|
 | Files were flat (`index.html`, `style.css`, `main.js`) but the HTML referenced `assets/css/style.css`, `assets/js/main.js`, `assets/img/…` → 404, blank/broken page | Correct folder structure: `index.html` at root, everything else under `assets/` |
 | `assets/vendor/bootstrap/css/bootstrap.min.css` and `assets/img/header.jpg`, `assets/img/favicon.ico`, all 15 portfolio images and the 15 `-full.png` images were missing | Vendor folder removed; Bootstrap/jQuery removed; hero uses a CSS gradient; favicon is `assets/img/favicon.svg`; every portfolio card has a generated SVG placeholder |
-| `main.js` called `Typed`, `AOS`, `$.isotope`, `$.venobox`, `$.waypoint`, `$.ajaxForm`, `easeInOutExpo` — none of those libraries were ever loaded, so JS threw and the theme toggle, filters and form broke | `assets/js/main.js` rewritten in vanilla JS: typed effect, filter, lightbox, scroll-reveal, skill bars, theme toggle, FormSubmit fetch — zero dependencies |
+| `main.js` called `Typed`, `AOS`, `$.isotope`, `$.venobox`, `$.waypoint`, `$.ajaxForm`, `easeInOutExpo` — none of those libraries were ever loaded, so JS threw and the theme toggle, filters and form broke | `assets/js/main.js` rewritten in vanilla JS: typed effect, filter, scroll-reveal, skill bars, theme toggle, Apps Script form — zero dependencies |
 | jQuery loaded twice (slim + full), Bootstrap CSS loaded twice (CDN + local) | One CSS file, one JS file, no duplicates |
 | Resume link pointed to `assets/resume/Mohamed Gamal Hamam-Software Engineer.pdf` (spaces in name, file didn't exist — only a `.docx` was uploaded) | Real PDF at `assets/resume/Mohamed-Gamal-Hamam-Software-Engineer.pdf` (converted from the .docx, no spaces in the name) |
 | Typos: `Muohammad`, `Sumary`, `Resturant`, `Websitee`, stray `"` in the hero, `fa fas-cloud-download` | Fixed; content updated from the CV (Senior, not Junior; 2026, not 2021) |
@@ -27,9 +27,12 @@ README.md
 assets/
   css/style.css
   js/main.js
+  js/i18n.js
+  js/data.js
   img/favicon.svg
   img/dark_illustration.svg
   img/light_illustration.svg
+  img/og-image.png
   img/portfolio/*.svg      # 19 project cards (4 featured + 15)
   resume/Mohamed-Gamal-Hamam-Software-Engineer.pdf
 ```
@@ -58,7 +61,7 @@ Do **not** just double-click `index.html` and judge it — `file://` is not how 
 
 ## Customising
 
-- **Real project screenshots:** replace any `assets/img/portfolio/<slug>.svg` with a real image of the same name (`.jpg`/`.png` — then update the `src` in `index.html` to match). No code change beyond the file name.
-- **Featured projects:** PrimeEcommerce V5, BankSystem and Cliniquoo have no public GitHub link yet — add the repo URL in `index.html` when you publish them, using the same `<a class="card-link">` pattern as the other cards.
-- **Contact form:** it posts to FormSubmit (`https://formsubmit.co/ajax/Muhammad.gamal.hamam@outlook.com`) — free, no account. IMPORTANT: send one test message yourself first (from the published site on GitHub Pages, NOT by double-clicking index.html — FormSubmit rejects file:// pages) and click the activation link FormSubmit emails to Muhammad.gamal.hamam@outlook.com (check Spam). Until you activate it, messages will not be delivered.
-- **Theme:** dark is the default; the moon/sun button stores the choice in `localStorage` (`MG-Theme`).
+- **Real project screenshots:** replace any `assets/img/portfolio/<slug>.svg` with a real image of the same name (`.jpg`/`.png` — then update the `img` field for that project in `assets/js/data.js` to match). No code change beyond the file name.
+- **Featured projects:** PrimeEcommerce V5, BankSystem and Cliniquoo have no public GitHub link yet — add the repo URL in `assets/js/data.js` (the `link` field of that project) when you publish them; the card then shows the GitHub link instead of the "In active development" pill.
+- **Contact form:** it posts to a Google Apps Script web app that emails Muhammad.gamal.hamam@outlook.com (sender: mohamed.gamal1586@gmail.com). The form `action` in `index.html` holds the `/exec` URL — if you ever redeploy the script, update that URL. Messages sometimes land in Outlook Junk — mark them Not Junk and add the Gmail sender to Safe Senders.
+- **Theme:** the first visit follows the browser (`prefers-color-scheme`); the moon/sun button stores the choice in `localStorage` (`MG-Theme`).
