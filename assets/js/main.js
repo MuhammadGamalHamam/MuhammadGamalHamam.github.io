@@ -43,10 +43,11 @@
   var toggle = document.querySelector(".mobile-nav-toggle");
   if (toggle) toggle.addEventListener("click", function () {
     var open = body.classList.toggle("mobile-nav-active");
+    document.documentElement.classList.toggle("mobile-nav-active", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
   document.querySelectorAll(".nav-menu a").forEach(function (a) {
-    a.addEventListener("click", function () { body.classList.remove("mobile-nav-active"); });
+    a.addEventListener("click", function () { body.classList.remove("mobile-nav-active"); document.documentElement.classList.remove("mobile-nav-active"); if (toggle) toggle.setAttribute("aria-expanded", "false"); });
   });
 
   /* ---------- Active nav item on scroll ---------- */
@@ -115,7 +116,7 @@
       });
       io.unobserve(e.target);
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0 });
   document.querySelectorAll(".reveal, .skills").forEach(function (el) { io.observe(el); });
 
   /* ---------- Portfolio filter (replaces Isotope) ---------- */
