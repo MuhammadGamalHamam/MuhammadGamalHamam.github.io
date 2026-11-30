@@ -1,5 +1,5 @@
 /* Muhammad Gamal | Portfolio i18n + Blog.
-   Language toggle (EN / عربي), blog article modal, live GitHub numbers.
+   Language toggle (EN / عربي), blog article modal.
    Vanilla JS, no dependencies. Language is remembered in localStorage (MG-Lang). */
 (function () {
   "use strict";
@@ -33,6 +33,7 @@
       "stats.flagship": "Flagship systems", "stats.tables": "Tables in largest database",
       "skills.title": "Skills",
       "skills.sub": "Technologies, frameworks and programming languages I work with",
+      "skills.note": "Also: OOP, SOLID, Design Patterns, Clean Architecture, MVVM, System Analysis, Database Design, Agile / Scrum, REST APIs, WPF",
       "services.title": "Services",
       "services.sub": "What I can build for you: from idea and analysis to a deployed, working system",
       "svc1t": "Full Stack .NET",
@@ -113,7 +114,7 @@
       "testi.note": "Worked with Muhammad? <a href=\"#contact\">Share your feedback</a>",
       "contact.title": "Contact",
       "contact.sub": "Interested in working together? Let’s talk",
-      "contact.location": "Location", "contact.email": "Email", "contact.phone": "Phone & WhatsApp",
+      "contact.location": "Location", "contact.email": "Email", "contact.phone": "Phone & WhatsApp", "contact.city": "Cairo, Egypt",
       "ph.name": "Your Name", "ph.email": "Your Email", "ph.subject": "Subject", "ph.message": "Message",
       "form.send": "Send Message", "form.sent": "✓ Message sent",
       "form.err.required": "All fields are required.", "form.err.name": "Please enter at least 2 characters for your name.", "form.err.email": "Please enter a correct email address.", "form.sending": "Sending…", "form.err.send": "Form did not send ({reason}). Your mail app has opened with the message ready, just press Send.",
@@ -150,6 +151,7 @@
       "stats.flagship": "أنظمة رئيسية", "stats.tables": "جدول في أكبر قاعدة بيانات",
       "skills.title": "المهارات",
       "skills.sub": "التقنيات والأطر ولغات البرمجة التي أعمل بها",
+      "skills.note": "أيضًا: OOP, SOLID, Design Patterns, Clean Architecture, MVVM, System Analysis, Database Design, Agile / Scrum, REST APIs, WPF",
       "services.title": "الخدمات",
       "services.sub": "ما يمكنني بناؤه لك: من الفكرة والتحليل حتى نظام يعمل ومنشور",
       "svc1t": "Full Stack .NET",
@@ -230,7 +232,7 @@
       "testi.note": "عملت مع محمد؟ <a href=\"#contact\">شارك رأيك</a>",
       "contact.title": "تواصل معي",
       "contact.sub": "مهتم بالعمل معًا؟ لنتحدث",
-      "contact.location": "الموقع", "contact.email": "البريد الإلكتروني", "contact.phone": "الهاتف والواتساب",
+      "contact.location": "الموقع", "contact.email": "البريد الإلكتروني", "contact.phone": "الهاتف والواتساب", "contact.city": "القاهرة، مصر",
       "ph.name": "اسمك", "ph.email": "بريدك الإلكتروني", "ph.subject": "الموضوع", "ph.message": "رسالتك",
       "form.send": "أرسل الرسالة", "form.sent": "✓ تم إرسال الرسالة",
       "form.err.required": "كل الحقول مطلوبة.", "form.err.name": "من فضلك أدخل حرفين على الأقل في الاسم.", "form.err.email": "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.", "form.sending": "جارٍ الإرسال…", "form.err.send": "تعذّر إرسال النموذج ({reason}). تم فتح تطبيق البريد والرسالة جاهزة، اضغط إرسال فقط.",
