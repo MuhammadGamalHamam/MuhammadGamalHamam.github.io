@@ -147,7 +147,7 @@
   /* Translated form texts (via the i18n.js hook; English fallback if it is missing). */
   function formTexts() {
     if (typeof window.__formTexts === "function") return window.__formTexts();
-    return { required: "All fields are required.", name: "Please enter at least 4 characters for your name.", email: "Please enter a correct email address.", sending: "Sending\u2026", sendFailed: "Form did not send ({reason}). Your mail app has opened with the message ready \u2014 just press Send.", send: "Send Message" };
+    return { required: "All fields are required.", name: "Please enter at least 2 characters for your name.", email: "Please enter a correct email address.", sending: "Sending\u2026", sendFailed: "Form did not send ({reason}). Your mail app has opened with the message ready \u2014 just press Send.", send: "Send Message" };
   }
   function showSuccess() {
     if (!form) return;
@@ -168,7 +168,7 @@
     var subject = document.getElementById("subject").value.trim();
     var message = document.getElementById("message").value.trim();
     if (!name || !email || !subject || !message) return setStatus(formTexts().required, false);
-    if (name.length < 4) return setStatus(formTexts().name, false);
+    if (name.length < 2) return setStatus(formTexts().name, false);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus(formTexts().email, false);
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = formTexts().sending; }
     fetch(form.action, {
@@ -218,6 +218,16 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
+
+  /* ---------- Years of experience: auto-calculated from June 2020 ---------- */
+  document.querySelectorAll("[data-years-since]").forEach(function (el) {
+    var since = new Date(el.getAttribute("data-years-since") + "-01T00:00:00");
+    var now = new Date();
+    var years = now.getFullYear() - since.getFullYear();
+    if (now.getMonth() < since.getMonth()) years--;
+    if (el.classList.contains("stat-num")) el.setAttribute("data-count", years);
+    else el.textContent = years + "+";
+  });
 
   /* ---------- Animated stat counters ---------- */
   var counters = document.querySelectorAll(".stat-num[data-count]");
