@@ -59,6 +59,7 @@ section { padding: 60px 0; overflow: hidden; }
 .nav-menu a:hover .nav-ico svg, .nav-menu .active > a .nav-ico svg { transform: scale(1.08); }
 .nav-menu .nav-ico svg { transition: transform .25s ease; }
 .nav-menu a:hover, .nav-menu .active > a { color: var(--nav-color); background: var(--primary-color); }
+.nav-logo { display: none; }
 .mobile-nav-toggle { display: none; position: fixed; right: 15px; top: 15px; z-index: 1001; border: 0; background: var(--nav-background); color: var(--header-main-color); width: 48px; height: 48px; border-radius: 50%; cursor: pointer; align-items: center; justify-content: center; box-shadow: 0 4px 16px var(--shadow-color); }
 .mobile-nav-toggle svg { width: 24px; height: 24px; }
 .mobile-nav-toggle .ico-close { display: none; }
@@ -72,11 +73,21 @@ body.mobile-nav-active .mobile-nav-toggle .ico-menu { display: none; }
   .nav-menu a:hover span:last-child, .nav-menu .active > a span:last-child { display: inline; }
 }
 @media (max-width: 991px) {
-  #header { width: 220px; background: var(--background-color); border-right: 2px solid var(--menu-border); left: -220px; }
+  #header { width: 100%; background: var(--background-color); border-right: 0; left: -100%; flex-direction: column; align-items: center; justify-content: center; padding: 0; }
+  .nav-menu { width: 100%; }
+  .nav-menu ul { display: flex; flex-direction: column; align-items: center; }
+  .nav-menu li { margin-bottom: 0; }
+  .nav-menu a { width: auto; height: auto; padding: 10px 16px; font-size: 20px; font-weight: 600; background: none; border-radius: 0; box-shadow: none; }
+  .nav-menu a .nav-ico { display: none; }
+  .nav-menu a:hover, .nav-menu .active > a { background: none; color: var(--primary-color); }
+  .nav-logo { display: flex; position: absolute; bottom: 28px; left: 0; right: 0; align-items: center; justify-content: center; }
+  .nav-logo-mark { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #f5a623, #ffc53d); display: flex; align-items: center; justify-content: center; }
+  .nav-logo-letters { color: #1a1206; font-size: 16px; font-weight: 800; font-family: "Poppins", sans-serif; }
+  .nav-logo-dot { color: #0b1220; font-size: 16px; font-weight: 800; font-family: "Poppins", sans-serif; }
   body.mobile-nav-active #header { left: 0; }
-  body.mobile-nav-active { overflow: hidden; }
+  html.mobile-nav-active, body.mobile-nav-active { overflow: hidden; }
+  body.mobile-nav-active .back-to-top, body.mobile-nav-active #scroll-progress { display: none; }
   .mobile-nav-toggle { display: flex; }
-  .nav-menu a { width: 100%; }
 }
 
 /* Hero — gradient, no header.jpg dependency */
@@ -259,6 +270,7 @@ html, body { overflow-x: hidden; }
 #lang-toggle { position: absolute; right: 82px; top: 20px; z-index: 2; cursor: pointer; background: var(--nav-background); color: var(--nav-icon-color); border: 0; border-radius: 50px; height: 50px; padding: 0 16px; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 15px; font-weight: 700; transition: .3s; box-shadow: 0 4px 16px var(--shadow-color); }
 #lang-toggle svg { width: 22px; height: 22px; }
 #lang-toggle:hover { background: var(--primary-color); color: var(--on-primary); }
+@media (max-width: 991px) { #lang-toggle { left: 82px; right: auto; } } /* mobile LTR: right:auto must win over the base right:82px (same specificity, later rule) */
 
 /* ---------- Certifications ---------- */
 .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -311,8 +323,8 @@ html[dir="rtl"] .nav-menu a { border-radius: 50px 0 0 50px; }
   html[dir="rtl"] #main { margin-left: 0; margin-right: 100px; }
 }
 @media (max-width: 991px) {
-  html[dir="rtl"] #header { left: auto; right: -220px; border-right: 0; border-left: 2px solid var(--menu-border); }
-  html[dir="rtl"] body.mobile-nav-active #header { right: 0; }
+  html[dir="rtl"] #header { left: -100%; right: auto; border-right: 0; }
+  html[dir="rtl"] body.mobile-nav-active #header { left: 0; right: auto; }
   html[dir="rtl"] .mobile-nav-toggle { right: auto; left: 15px; }
   html[dir="rtl"] #color-mood { right: 20px; left: auto; }
   html[dir="rtl"] #lang-toggle { right: 82px; left: auto; }
