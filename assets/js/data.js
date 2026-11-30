@@ -5,12 +5,19 @@
    anything below, edit ONLY this file, then rebuild the preview / upload.
 
    HOW TO ADD A PROJECT:
-     1. Copy one entry in "projects" and change title / tech / cat / img / link.
+     1. Copy one entry in "projects" and change title / tech / short / cat / colors / link.
+        "short": the important technologies only, e.g. "C# .NET 11 • SQL Server",
+        shown on the card under the title. No numbers, no sources
+        (Frontend Mentor), no features (Theme Switcher), no practices.
      2. "cat": "full" (Full-Stack) | "application" (Applications) | "front" (Front-End).
-     3. "img": a 700x360 image in assets/img/portfolio/: an SVG placeholder
-        or a real screenshot (.jpg / .webp). Name a real screenshot after the
-        project slug, e.g. prime-ecommerce.jpg.
-     4. "link": the GitHub URL, or null if there is no public repo.
+     3. "colors": two hex colors for the card gradient, e.g. ["#0f2027", "#2c5364"].
+        The card shows this gradient (with the title on it) when there is no
+        real screenshot yet. Keep the colors dark enough for white text.
+     4. "img": null (gradient card), or a real screenshot path
+        assets/img/portfolio/<slug>.jpg (.jpg / .webp, 700x360).
+        A real screenshot always wins over the gradient: just add the file
+        and set "img", no code change needed.
+     5. "link": the GitHub URL, or null if there is no public repo.
         With no link the card shows the "In active development" pill;
         "status": "client" shows "Client project (code private)" instead.
    HOW TO DELETE: remove the entry. HOW TO EDIT: change the line.
@@ -20,25 +27,25 @@
   "use strict";
   window.SITE_DATA = {
     projects: [
-      { slug: "prime-ecommerce", title: "PrimeEcommerce V5", tech: "Full-Stack • C# .NET 11 • SQL Server: 94 tables, 18 sections, 50 KPIs, Amazon-like logic: offers, coupons, subscriptions, memberships, role-based access", cat: "full", img: "assets/img/portfolio/prime-ecommerce.svg", alt: "PrimeEcommerce V5 | Amazon-like e-commerce system", link: null, status: "dev" },
-      { slug: "bank-system", title: "Bank Management System", tech: "Full-Stack • C# .NET 11 • SQL Server: 60 tables, console system with roles and full banking operations", cat: "full", img: "assets/img/portfolio/bank-system.svg", alt: "Bank Management System in C# .NET 11", link: null, status: "dev" },
-      { slug: "clinic-system", title: "Cliniquoo | Clinic System", tech: "Full-Stack • C# .NET 11 • SQL Server: clinic management, clean code, ready for SOLID / Clean Architecture", cat: "full", img: "assets/img/portfolio/clinic-system.svg", alt: "Cliniquoo clinic management system", link: null, status: "dev" },
-      { slug: "ecommerce-aspnet", title: "E-Commerce | ASP.NET MVC", tech: "Full-Stack • ASP.NET MVC • SignalR • Entity Framework (CodeFirst) • SQL Server", cat: "full", img: "assets/img/portfolio/ecommerce-aspnet.svg", alt: "E-Commerce web application ASP.NET MVC", link: "https://github.com/MuhammadGamalHamam/E-Commerce-WebsApp-Using-ASP.NETMVC-SignalR-EntityFramework-CodeFirst--MSSQLServer", status: "dev" },
-      { slug: "news-app", title: "News App", tech: "Application • Flutter", cat: "application", img: "assets/img/portfolio/news-app.svg", alt: "News App", link: "https://github.com/MuhammadGamalHamam/News_App", status: "dev" },
-      { slug: "quiz-app", title: "Quiz App", tech: "Application • Flutter • Get", cat: "application", img: "assets/img/portfolio/quiz-app.svg", alt: "Quiz App", link: "https://github.com/MuhammadGamalHamam/Quiz_App", status: "dev" },
-      { slug: "notes-app", title: "Notes App", tech: "Application • Flutter • Sqflite", cat: "application", img: "assets/img/portfolio/notes-app.svg", alt: "Notes App", link: "https://github.com/MuhammadGamalHamam/Notes_App", status: "dev" },
-      { slug: "expenses-app", title: "Expenses App", tech: "Application • Flutter • Sqflite", cat: "application", img: "assets/img/portfolio/expenses-app.svg", alt: "Expenses App", link: "https://github.com/MuhammadGamalHamam/Expenses_App", status: "dev" },
-      { slug: "signup-ui", title: "Signup & Signin UI", tech: "Application • Flutter", cat: "application", img: "assets/img/portfolio/signup-ui.svg", alt: "Signup and Signin UI", link: "https://github.com/MuhammadGamalHamam/Signup_and_Signin_UI", status: "dev" },
-      { slug: "calculator-app", title: "Calculator App", tech: "Application • Flutter • Math Expressions", cat: "application", img: "assets/img/portfolio/calculator-app.svg", alt: "Calculator App", link: "https://github.com/MuhammadGamalHamam/Calculator-App", status: "dev" },
-      { slug: "food-restaurant", title: "Food Restaurant Website", tech: "Front-End • HTML • CSS • JavaScript", cat: "front", img: "assets/img/portfolio/food-restaurant.svg", alt: "Food Restaurant Website", link: "https://github.com/MuhammadGamalHamam/Food._Resturant_Website", status: "dev" },
-      { slug: "bookstore", title: "Bookstore Website", tech: "Front-End • HTML • CSS • JavaScript", cat: "front", img: "assets/img/portfolio/bookstore.svg", alt: "Bookstore Website", link: "https://github.com/MuhammadGamalHamam/Bookstore_Website", status: "dev" },
-      { slug: "room-homepage", title: "Room Homepage", tech: "Front-End • Frontend Mentor", cat: "front", img: "assets/img/portfolio/room-homepage.svg", alt: "Room Homepage", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Room-Homepage", status: "dev" },
-      { slug: "pod-website", title: "Pod | Request Access", tech: "Front-End • Frontend Mentor", cat: "front", img: "assets/img/portfolio/pod-website.svg", alt: "Pod Request Access landing page", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Pod-Request-Access-Landing-Page", status: "dev" },
-      { slug: "insure-landing", title: "Insure Landing Page", tech: "Front-End • Frontend Mentor", cat: "front", img: "assets/img/portfolio/insure-landing.svg", alt: "Insure landing page", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Insure-Landing-page", status: "dev" },
-      { slug: "chat-illustration", title: "Chat App CSS Illustration", tech: "Front-End • Frontend Mentor", cat: "front", img: "assets/img/portfolio/chat-illustration.svg", alt: "Chat App CSS Illustration", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Chat-App-CSS-Illustration", status: "dev" },
-      { slug: "clipboard-landing", title: "Clipboard Landing Page", tech: "Front-End • Frontend Mentor", cat: "front", img: "assets/img/portfolio/clipboard-landing.svg", alt: "Clipboard landing page", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Clipboard-Landing-Page", status: "dev" },
-      { slug: "tracking-intro", title: "Project Tracking Intro", tech: "Front-End • Frontend Mentor", cat: "front", img: "assets/img/portfolio/tracking-intro.svg", alt: "Project tracking intro component", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Tracking-Intro-Component", status: "dev" },
-      { slug: "rest-countries", title: "REST Countries API", tech: "Front-End • JavaScript • REST API • Theme Switcher", cat: "front", img: "assets/img/portfolio/rest-countries.svg", alt: "REST Countries API with color theme switcher", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-REST-Countries-API-with-color-theme-switcher", status: "dev" }
+      { slug: "prime-ecommerce", title: "PrimeEcommerce V5", tech: "Full-Stack • C# .NET 11 • SQL Server • Amazon-like logic: offers, coupons, subscriptions, memberships, role-based access", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/prime-ecommerce.svg", colors: ["#0f2027", "#2c5364"], alt: "PrimeEcommerce V5 | Amazon-like e-commerce system", link: null, status: "dev" },
+      { slug: "bank-system", title: "Bank Management System", tech: "Full-Stack • C# .NET 11 • SQL Server • Console system with roles and full banking operations", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/bank-system.svg", colors: ["#134e5e", "#71b280"], alt: "Bank Management System in C# .NET 11", link: null, status: "dev" },
+      { slug: "clinic-system", title: "Cliniquoo | Clinic System", tech: "Full-Stack • C# .NET 11 • SQL Server: clinic management, clean code, ready for SOLID / Clean Architecture", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/clinic-system.svg", colors: ["#42275a", "#734b6d"], alt: "Cliniquoo clinic management system", link: null, status: "dev" },
+      { slug: "ecommerce-aspnet", title: "E-Commerce | ASP.NET MVC", tech: "Full-Stack • ASP.NET MVC • SignalR • Entity Framework (CodeFirst) • SQL Server", short: "ASP.NET MVC • SignalR • EF • SQL Server", cat: "full", img: "assets/img/portfolio/ecommerce-aspnet.svg", colors: ["#141e30", "#355c7d"], alt: "E-Commerce web application ASP.NET MVC", link: "https://github.com/MuhammadGamalHamam/E-Commerce-WebsApp-Using-ASP.NETMVC-SignalR-EntityFramework-CodeFirst--MSSQLServer", status: "dev" },
+      { slug: "news-app", title: "News App", tech: "Application • Flutter", short: "Flutter", cat: "application", img: "assets/img/portfolio/news-app.svg", colors: ["#ff9966", "#ff5e62"], alt: "News App", link: "https://github.com/MuhammadGamalHamam/News_App", status: "dev" },
+      { slug: "quiz-app", title: "Quiz App", tech: "Application • Flutter • Get", short: "Flutter • Get", cat: "application", img: "assets/img/portfolio/quiz-app.svg", colors: ["#7f00ff", "#e100ff"], alt: "Quiz App", link: "https://github.com/MuhammadGamalHamam/Quiz_App", status: "dev" },
+      { slug: "notes-app", title: "Notes App", tech: "Application • Flutter • Sqflite", short: "Flutter • Sqflite", cat: "application", img: null, colors: ["#11998e", "#38ef7d"], alt: "Notes App", link: "https://github.com/MuhammadGamalHamam/Notes_App", status: "dev" },
+      { slug: "expenses-app", title: "Expenses App", tech: "Application • Flutter • Sqflite", short: "Flutter • Sqflite", cat: "application", img: null, colors: ["#2193b0", "#6dd5ed"], alt: "Expenses App", link: "https://github.com/MuhammadGamalHamam/Expenses_App", status: "dev" },
+      { slug: "signup-ui", title: "Signup & Signin UI", tech: "Application • Flutter", short: "Flutter", cat: "application", img: null, colors: ["#834d9b", "#d04ed6"], alt: "Signup and Signin UI", link: "https://github.com/MuhammadGamalHamam/Signup_and_Signin_UI", status: "dev" },
+      { slug: "calculator-app", title: "Calculator App", tech: "Application • Flutter • Math Expressions", short: "Flutter • Math Expressions", cat: "application", img: null, colors: ["#232526", "#414345"], alt: "Calculator App", link: "https://github.com/MuhammadGamalHamam/Calculator-App", status: "dev" },
+      { slug: "food-restaurant", title: "Food Restaurant Website", tech: "Front-End • HTML • CSS • JavaScript", short: "HTML • CSS • JavaScript", cat: "front", img: null, colors: ["#f12711", "#f5af19"], alt: "Food Restaurant Website", link: "https://github.com/MuhammadGamalHamam/Food._Resturant_Website", status: "dev" },
+      { slug: "bookstore", title: "Bookstore Website", tech: "Front-End • HTML • CSS • JavaScript", short: "HTML • CSS • JavaScript", cat: "front", img: null, colors: ["#000428", "#004e92"], alt: "Bookstore Website", link: "https://github.com/MuhammadGamalHamam/Bookstore_Website", status: "dev" },
+      { slug: "room-homepage", title: "Room Homepage", tech: "Front-End • HTML • CSS • JS", short: "HTML • CSS • JS", cat: "front", img: null, colors: ["#654ea3", "#eaafc8"], alt: "Room Homepage", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Room-Homepage", status: "dev" },
+      { slug: "pod-website", title: "Pod | Request Access", tech: "Front-End • HTML • CSS • JS", short: "HTML • CSS • JS", cat: "front", img: null, colors: ["#0ba360", "#3cba92"], alt: "Pod Request Access landing page", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Pod-Request-Access-Landing-Page", status: "dev" },
+      { slug: "insure-landing", title: "Insure Landing Page", tech: "Front-End • HTML • CSS • JS", short: "HTML • CSS • JS", cat: "front", img: null, colors: ["#2b1055", "#7597de"], alt: "Insure landing page", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Insure-Landing-page", status: "dev" },
+      { slug: "chat-illustration", title: "Chat App CSS Illustration", tech: "Front-End • HTML • CSS", short: "HTML • CSS", cat: "front", img: null, colors: ["#8e2de2", "#4a00e0"], alt: "Chat App CSS Illustration", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Chat-App-CSS-Illustration", status: "dev" },
+      { slug: "clipboard-landing", title: "Clipboard Landing Page", tech: "Front-End • HTML • CSS", short: "HTML • CSS", cat: "front", img: null, colors: ["#00b09b", "#96c93d"], alt: "Clipboard landing page", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Clipboard-Landing-Page", status: "dev" },
+      { slug: "tracking-intro", title: "Project Tracking Intro", tech: "Front-End • HTML • CSS • JS", short: "HTML • CSS • JS", cat: "front", img: null, colors: ["#f857a6", "#ff5858"], alt: "Project tracking intro component", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-Tracking-Intro-Component", status: "dev" },
+      { slug: "rest-countries", title: "REST Countries API", tech: "Front-End • JavaScript • REST API", short: "JavaScript • REST API", cat: "front", img: null, colors: ["#3a1c71", "#d76d77"], alt: "REST Countries API with color theme switcher", link: "https://github.com/MuhammadGamalHamam/FrontendMentorChallenge-REST-Countries-API-with-color-theme-switcher", status: "dev" }
     ],
     skills: [
       { name: "C# | .NET 11 | ASP.NET Core", pct: 95 },
