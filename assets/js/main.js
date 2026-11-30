@@ -5,6 +5,95 @@
   "use strict";
   var body = document.body;
 
+  /* ---------- Render data-driven sections from data.js ---------- */
+  /* data.js defines window.SITE_DATA. main.js runs before i18n.js (defer
+     order), so the rendered nodes are already in the DOM when i18n applies
+     its translations — the data-i18n attributes below are translated on
+     load and again on every language toggle. */
+  var DATA = window.SITE_DATA || { projects: [], skills: [], certs: [], testimonials: [] };
+  function mkEl(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function renderProjects() {
+    var box = document.getElementById("portfolio-container");
+    if (!box) return;
+    box.innerHTML = "";
+    DATA.projects.forEach(function (p) {
+      var card = mkEl("article", "portfolio-item filter-" + p.cat);
+      var wrap = mkEl("div", "portfolio-wrap");
+      var img = mkEl("img");
+      img.src = p.img; img.alt = p.alt; img.loading = "lazy";
+      img.width = 700; img.height = 360;
+      var info = mkEl("div", "portfolio-info");
+      info.appendChild(mkEl("h4", null, p.title));
+      info.appendChild(mkEl("p", null, p.tech));
+      if (p.link) {
+        var a = mkEl("a", "card-link", "View on GitHub");
+        a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+        a.setAttribute("data-i18n", "portfolio.view");
+        info.appendChild(a);
+      } else if (p.status === "client") {
+        var c = mkEl("span", "card-status", "Client project — code private");
+        c.setAttribute("data-i18n", "portfolio.clientProject");
+        info.appendChild(c);
+      } else {
+        var s = mkEl("span", "card-status", "In active development");
+        s.setAttribute("data-i18n", "portfolio.inDevelopment");
+        info.appendChild(s);
+      }
+      wrap.appendChild(img); wrap.appendChild(info); card.appendChild(wrap);
+      box.appendChild(card);
+    });
+  }
+  function renderSkills() {
+    var box = document.querySelector(".skills-grid");
+    if (!box) return;
+    box.innerHTML = "";
+    DATA.skills.forEach(function (s) {
+      var row = mkEl("div", "progress");
+      var label = mkEl("span", "skill");
+      label.appendChild(document.createTextNode(s.name + " "));
+      label.appendChild(mkEl("i", "val", s.pct + "%"));
+      var wrap = mkEl("div", "progress-bar-wrap");
+      var bar = mkEl("div", "progress-bar");
+      bar.setAttribute("data-value", String(s.pct));
+      wrap.appendChild(bar); row.appendChild(label); row.appendChild(wrap);
+      box.appendChild(row);
+    });
+  }
+  function renderCerts() {
+    var box = document.querySelector(".cert-grid");
+    if (!box) return;
+    box.innerHTML = "";
+    DATA.certs.forEach(function (c) {
+      var card = mkEl("article", "cert-card");
+      card.appendChild(mkEl("h3", null, c.title));
+      var issuer = mkEl("p"); issuer.appendChild(mkEl("em", null, c.issuer));
+      card.appendChild(issuer);
+      card.appendChild(mkEl("p", null, c.year));
+      box.appendChild(card);
+    });
+  }
+  function renderTestimonials() {
+    var box = document.querySelector(".testi-grid");
+    if (!box) return;
+    box.innerHTML = "";
+    DATA.testimonials.forEach(function (t) {
+      var card = mkEl("article", "testi-card");
+      if (t.lang === "ar") { card.setAttribute("dir", "rtl"); card.setAttribute("lang", "ar"); }
+      card.appendChild(mkEl("p", "testi-quote", "“" + t.quote + "”"));
+      var who = mkEl("p", "testi-who");
+      who.appendChild(mkEl("span", "testi-name", t.name));
+      who.appendChild(mkEl("span", "testi-role", t.role));
+      card.appendChild(who);
+      box.appendChild(card);
+    });
+  }
+  renderProjects(); renderSkills(); renderCerts(); renderTestimonials();
+
   /* ---------- Preloader ---------- */
   window.addEventListener("load", function () {
     var pre = document.getElementById("preloader");
