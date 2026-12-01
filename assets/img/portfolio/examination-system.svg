@@ -182,10 +182,5 @@
 <rect x="874" y="710" width="58" height="6" rx="3" fill="#ffffff"/>
 </g>
 </g>
-<g id="layer-badge">
-<g class="bob">
-<rect x="90" y="185" width="224" height="70" rx="35" fill="#512bd4"/>
-<text x="202" y="231" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">WPF</text>
-</g>
-</g>
+<g id="layer-badge" class="anim-bob"><rect x="90" y="190" width="192" height="70" rx="35" fill="#512bd4"/><rect x="90" y="190" width="192" height="70" rx="35" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.25"/><text x="186" y="236" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">WPF</text></g>
 </svg>
