@@ -2,12 +2,12 @@
    All local files exist under assets/. Nothing is loaded from a missing vendor folder. */
 [data-theme="light"] {
   --primary-color: #0b5ed7; --secondary-color: #0066d6; --on-primary: #fff;
-  --background-color: #f8fafc; --text-color: #1e293b; --muted-color: #5b6b7c;
+  --background-color: #f8fafc; --text-color: #1e293b; --muted-color: #46565f;
   --shadow-color: rgba(15, 23, 42, .08);
   --header-main-color: #0f172a;
   --header-second: #333; --nav-background: #f0f0f0; --nav-color: var(--on-primary);
   --nav-icon-color: var(--primary-color);
-  --section-title-before: #cbd5e1; --about-title: #0563bb;
+  --section-title-before: #94a3b8; --about-title: #0563bb;
   --progressbar-background: #e2e8f0; --resume-year: #f7f8f9;
   --resume-circle-background: #fff;
   --contact-info-background: #eef7ff; --contact-info-p: #5b6b7c;
@@ -100,7 +100,6 @@ body.mobile-nav-active .mobile-nav-toggle .ico-menu { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 /* Hero: gradient, no header.jpg dependency */
 #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: var(--hero-gradient); position: relative; padding-left: 0; overflow: hidden; }
-#hero::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--primary-color) 0%, transparent 65%); opacity: .14; pointer-events: none; }
 @media (min-width: 992px) { #hero { padding-left: 160px; } }
 #hero h1 { margin: 0; font-size: clamp(42px, 7vw, 68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: var(--header-main-color); }
 #hero p { color: var(--header-main-color); margin: 15px 0 0; font-size: clamp(20px, 3vw, 26px); font-family: "Poppins", sans-serif; min-height: 1.4em; }
@@ -178,8 +177,6 @@ a[href^="tel:"], a[href^="https://wa.me/"] { direction: ltr; unicode-bidi: isola
 /* Card visual: CSS gradient + title (no image file needed). A real
    screenshot, when a project has one, renders as an <img> instead. */
 .portfolio-visual { position: relative; aspect-ratio: 3 / 2; height: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 0 24px; overflow: hidden; }
-.portfolio-visual::before { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; background: #fff; opacity: .08; right: -70px; top: -90px; }
-.portfolio-visual::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: #fff; opacity: .08; left: -50px; bottom: -70px; }
 .pv-title { position: relative; z-index: 1; font-family: "Poppins", sans-serif; font-size: clamp(20px, 2.6vw, 28px); font-weight: 700; color: #fff; line-height: 1.25; text-shadow: 0 1px 10px rgba(0,0,0,.25); }
 .pv-tech { position: relative; z-index: 1; font-size: clamp(13px, 1.6vw, 16px); font-weight: 400; color: rgba(255,255,255,.85); line-height: 1.4; }
 .load-more-btn { margin-top: 28px; padding: 12px 34px; font-size: 15px; font-weight: 700; color: var(--primary-color); background: transparent; border: 2px solid var(--primary-color); border-radius: 50px; cursor: pointer; transition: .3s; font-family: inherit; }
@@ -196,7 +193,7 @@ a[href^="tel:"], a[href^="https://wa.me/"] { direction: ltr; unicode-bidi: isola
 .contact-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
 @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
 .contact .info-item { margin-bottom: 28px; }
-.contact .info-item h4 { font-size: 19px; font-weight: 600; margin: 0 0 5px; color: var(--header-main-color); }
+.contact .info-item h3 { font-size: 19px; font-weight: 600; margin: 0 0 5px; color: var(--header-main-color); }
 .contact .info-item p { margin: 0; font-size: 14px; color: var(--contact-info-p); }
 .contact .info-item p a { color: var(--contact-info-p); }
 .contact .info-item p a:hover { color: var(--primary-color); }
