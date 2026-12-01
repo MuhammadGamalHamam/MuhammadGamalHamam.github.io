@@ -13,13 +13,17 @@
      3. "colors": two hex colors for the card gradient, e.g. ["#0f2027", "#2c5364"].
         The card shows this gradient (with the title on it) when there is no
         real screenshot yet. Keep the colors dark enough for white text.
-     4. "img": null (gradient card), or a real screenshot path
-        assets/img/portfolio/<slug>.jpg (.jpg / .webp, 700x360).
-        A real screenshot always wins over the gradient: just add the file
+     4. "img": null (gradient card), or a real illustration path
+        assets/img/portfolio/<slug>.svg (.svg illustration, 1200x800).
+        A real illustration always wins over the gradient: just add the file
         and set "img", no code change needed.
      5. "link": the GitHub URL, or null if there is no public repo.
         With no link the card shows the "In active development" pill;
         "status": "client" shows "Client project (code private)" instead.
+     6. "console": true marks one of the 3 C# console flagship systems, so it
+        also appears under the "Console" filter (it still keeps its "full" category).
+     7. "hidden": true hides a project (card, text and all) without deleting it:
+        remove the flag to show it again.
    HOW TO DELETE: remove the entry. HOW TO EDIT: change the line.
    Same idea for skills (name + percent), certs (title + issuer + year)
    and testimonials (quote + name + role; lang "ar" or "en"). */
@@ -27,9 +31,9 @@
   "use strict";
   window.SITE_DATA = {
     projects: [
-      { slug: "prime-ecommerce", title: "E-Commerce System", tech: "Full-Stack • C# .NET 11 • SQL Server • Amazon-like logic: offers, coupons, subscriptions, memberships, role-based access", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/prime-ecommerce.svg", colors: ["#0f2027", "#2c5364"], alt: "E-Commerce System | Amazon-like e-commerce system", link: null, status: "dev" },
-      { slug: "bank-system", title: "Bank Management System", tech: "Full-Stack • C# .NET 11 • SQL Server • Console system with roles and full banking operations", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/bank-system.svg", colors: ["#134e5e", "#71b280"], alt: "Bank Management System in C# .NET 11", link: null, status: "dev" },
-      { slug: "clinic-system", title: "Cliniquoo | Clinic System", tech: "Full-Stack • C# .NET 11 • SQL Server: clinic management, clean code, ready for SOLID / Clean Architecture", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/clinic-system.svg", colors: ["#42275a", "#734b6d"], alt: "Cliniquoo clinic management system", link: null, status: "dev" },
+      { slug: "prime-ecommerce", title: "E-Commerce Management System", tech: "Console Application • C# .NET 11 • SQL Server • Amazon-like logic: offers, coupons, subscriptions, memberships, role-based access", short: "Console Application • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/prime-ecommerce.svg", colors: ["#0f2027", "#2c5364"], alt: "E-Commerce Management System | Amazon-like e-commerce management console application", link: null, status: "dev", console: true },
+      { slug: "bank-system", title: "Bank Management System", tech: "Full-Stack • C# .NET 11 • SQL Server • Console system with roles and full banking operations", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/bank-system.svg", colors: ["#134e5e", "#71b280"], alt: "Bank Management System in C# .NET 11", link: null, status: "dev", console: true },
+      { slug: "clinic-system", title: "Cliniquoo | Clinic System", tech: "Full-Stack • C# .NET 11 • SQL Server: clinic management, clean code, ready for SOLID / Clean Architecture", short: "Console • C# .NET 11 • SQL Server", cat: "full", img: "assets/img/portfolio/clinic-system.svg", colors: ["#42275a", "#734b6d"], alt: "Cliniquoo clinic management system", link: null, status: "dev", console: true },
       { slug: "ecommerce-aspnet", title: "E-Commerce | ASP.NET MVC", tech: "Full-Stack • ASP.NET MVC • SignalR • Entity Framework (CodeFirst) • SQL Server", short: "ASP.NET MVC • SignalR • EF • SQL Server", cat: "full", img: "assets/img/portfolio/ecommerce-aspnet.svg", colors: ["#141e30", "#355c7d"], alt: "E-Commerce web application ASP.NET MVC", link: "https://github.com/MuhammadGamalHamam/E-Commerce-WebsApp-Using-ASP.NETMVC-SignalR-EntityFramework-CodeFirst--MSSQLServer", status: "dev" },
       { slug: "ecommerce-angular", title: "E-Commerce | Angular", tech: "Full-Stack • Angular • ASP.NET Web API • SQL Server", short: "Angular • ASP.NET Web API • SQL Server", cat: "full", img: "assets/img/portfolio/ecommerce-angular.svg", colors: ["#DD0031", "#7a0018"], alt: "E-Commerce website Angular ASP.NET Web API", link: "https://github.com/MuhammadGamalHamam/E-Commerce-Website-Using-Angular-ASP.NET-WebApi", status: "dev" },
       { slug: "ecommerce-api", title: "E-Commerce API", tech: "Full-Stack • NodeJS • Express • MongoDB", short: "NodeJS • Express • MongoDB", cat: "full", img: "assets/img/portfolio/ecommerce-api.svg", colors: ["#339933", "#1d5c1d"], alt: "E-Commerce API NodeJS Express MongoDB", link: "https://github.com/MuhammadGamalHamam/E-Commerce-Api-Using-NodeJS-Express-MongoDB", status: "dev" },
