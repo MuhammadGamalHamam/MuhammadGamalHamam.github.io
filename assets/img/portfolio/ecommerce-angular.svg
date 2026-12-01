@@ -205,10 +205,5 @@
 <polygon points="806,531 806,543 818,537" fill="#f5b942"/>
 <circle class="syncDot" cx="702" cy="505" r="7" fill="#f5b942" stroke="#ffffff" stroke-width="2"/>
 </g>
-<g id="layer-badge">
-<g class="bob">
-<rect x="90" y="185" width="310" height="68" rx="34" fill="#DD0031"/>
-<text x="245" y="228" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">Angular</text>
-</g>
-</g>
+<g id="layer-badge" class="anim-bob"><rect x="90" y="190" width="240" height="70" rx="35" fill="#DD0031"/><rect x="90" y="190" width="240" height="70" rx="35" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.25"/><text x="210" y="236" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">Angular</text></g>
 </svg>
