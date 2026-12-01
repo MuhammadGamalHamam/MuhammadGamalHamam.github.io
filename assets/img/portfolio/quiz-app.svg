@@ -194,11 +194,7 @@
 <rect x="904.0" y="715.0" width="66.0" height="6.0" rx="3.0" fill="#94a3b8"/>
 <path d="M 845 760 L 855 738 L 970 738 L 975 746 L 1005 746 L 1010 738 L 1125 738 L 1135 760 Z" fill="#1a2340"/>
 </g>
-<g id="layer-badge" class="anim-bob">
-<rect x="130" y="190" width="224" height="70" rx="35" fill="#02569b"/>
-<rect x="130" y="190" width="224" height="70" rx="35" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.25"/>
-<text x="242" y="236" font-family="sans-serif" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">Flutter</text>
-</g>
+<g id="layer-badge" class="anim-bob"><rect x="90" y="190" width="220" height="70" rx="35" fill="#02569b"/><rect x="90" y="190" width="220" height="70" rx="35" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.25"/><text x="200" y="236" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">Flutter</text></g>
 <g id="layer-check" class="anim-bob-d">
 <circle cx="1010" cy="265" r="40" fill="#22c55e"/>
 <circle cx="1010" cy="265" r="40" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
