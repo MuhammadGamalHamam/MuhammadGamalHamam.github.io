@@ -28,7 +28,7 @@
     if (p.img) {
       var img = mkEl("img");
       img.src = p.img; img.alt = p.alt; img.loading = "lazy";
-      img.width = 700; img.height = 360;
+      img.width = 1200; img.height = 800;
       return img;
     }
     var c = p.colors || ["#141e30", "#355c7d"];
@@ -56,7 +56,7 @@
     box.innerHTML = "";
     DATA.projects.forEach(function (p) {
       if (p.hidden) return; /* disabled (hidden) projects stay in data.js with all their content, but do not render; remove hidden: true to show one again */
-      var card = mkEl("article", "portfolio-item filter-" + p.cat);
+      var card = mkEl("article", "portfolio-item filter-" + p.cat + (p.console ? " filter-console" : ""));
       var wrap = mkEl("div", "portfolio-wrap");
       wrap.appendChild(projectVisual(p));
       var info = mkEl("div", "portfolio-info");
@@ -178,14 +178,16 @@
     a.addEventListener("click", function () { body.classList.remove("mobile-nav-active"); document.documentElement.classList.remove("mobile-nav-active"); if (toggle) toggle.setAttribute("aria-expanded", "false"); });
   });
 
-  /* ---------- Active nav item on scroll ---------- */
-  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id], #hero"));
+  /* ---------- Active nav item on scroll (Certifications has no nav item, so it is excluded: while it is on screen the previous section stays active) ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]:not(#certifications), #hero"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-menu a"));
   function setActive() {
     var pos = window.scrollY + 200, current = "hero";
     sections.forEach(function (s) { if (s.offsetTop <= pos) current = s.id; });
     navLinks.forEach(function (a) {
-      a.parentElement.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      var on = a.getAttribute("href") === "#" + current;
+      a.parentElement.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
   }
   window.addEventListener("scroll", setActive, { passive: true });
@@ -218,8 +220,10 @@
   var typedEl = document.querySelector(".typed");
   if (typedEl) {
     var items = (typedEl.getAttribute("data-typed-items") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-    var ti = 0, ci = 0, deleting = false;
-    (function tick() {
+    var ti = 0, ci = 0, deleting = false, ticking = false;
+    function tick() {
+      if (!items.length) { ticking = false; return; } /* empty role list: do not run the ticker */
+      ticking = true;
       var word = items[ti % items.length];
       typedEl.textContent = word.slice(0, ci);
       var delay = deleting ? 50 : 100;
@@ -227,10 +231,11 @@
       else if (deleting && ci === 0) { deleting = false; ti++; delay = 300; }
       else { ci += deleting ? -1 : 1; }
       setTimeout(tick, delay);
-    })();
+    }
+    tick();
     /* Language switch restarts the ticker with translated role names. */
     window.__setTypedItems = function (list) {
-      if (Array.isArray(list) && list.length) { items = list; ti = 0; ci = 0; deleting = false; }
+      if (Array.isArray(list) && list.length) { items = list; ti = 0; ci = 0; deleting = false; if (!ticking) tick(); }
     };
   }
 
@@ -279,7 +284,7 @@
     if (!form) return;
     form.classList.add("sent");
     var sent = (typeof window.__sentTexts === "function") ? window.__sentTexts() : null;
-    if (submitBtn) { submitBtn.textContent = sent ? sent.sent : "✓ Message sent"; submitBtn.classList.add("sent"); }
+    if (submitBtn) { submitBtn.textContent = sent ? sent.sent : "✓ Message sent"; submitBtn.classList.add("sent"); submitBtn.disabled = true; /* stays disabled after success, so a second click cannot show "All fields are required" right after a successful send */ }
     if (statusEl) {
       statusEl.innerHTML = sent ? sent.thanks : "<span class=\"sent-check\">✓</span> Thanks! I’ll be in touch soon.";
       statusEl.className = "form-status success";
@@ -346,14 +351,19 @@
 })();
 
   /* ---------- Years of experience: auto-calculated from June 2020 ---------- */
-  document.querySelectorAll("[data-years-since]").forEach(function (el) {
-    var since = new Date(el.getAttribute("data-years-since") + "-01T00:00:00");
-    var now = new Date();
-    var years = now.getFullYear() - since.getFullYear();
-    if (now.getMonth() < since.getMonth()) years--;
-    if (el.classList.contains("stat-num")) el.setAttribute("data-count", years);
-    else el.textContent = years + "+";
-  });
+  /* Exposed as __fillYears so i18n.js can re-run it after injecting a
+     [data-years-since] span inside a translated paragraph. */
+  window.__fillYears = function () {
+    document.querySelectorAll("[data-years-since]").forEach(function (el) {
+      var since = new Date(el.getAttribute("data-years-since") + "-01T00:00:00");
+      var now = new Date();
+      var years = now.getFullYear() - since.getFullYear();
+      if (now.getMonth() < since.getMonth()) years--;
+      if (el.classList.contains("stat-num")) el.setAttribute("data-count", years);
+      else el.textContent = years + "+";
+    });
+  };
+  window.__fillYears();
 
   /* ---------- Animated stat counters ---------- */
   var counters = document.querySelectorAll(".stat-num[data-count]");
