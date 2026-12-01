@@ -21,7 +21,7 @@
       "about.title": "About",
       "about.sub": "A committed, eager-to-learn and enthusiastic engineer, seeking a Software Engineer opportunity driven by challenges and learning",
       "about.role": "Software Engineer | Full Stack .NET | Flutter",
-      "about.p1": "I’m Muhammad. With 6+ years of experience, I build full-stack .NET systems and Flutter apps that solve real business problems, from database design to launch and beyond. I started in networking, earning CCNA and CCNP around my Electronics and Communication Engineering degree, before moving into software development. That background still helps me design reliable systems.",
+      "about.p1": "I’m Muhammad. With <span data-years-since=\"2020-06\">6+</span> years of experience, I build full-stack .NET systems and Flutter apps that solve real business problems, from database design to launch and beyond. I started in networking, earning CCNA and CCNP around my Electronics and Communication Engineering degree, before moving into software development. That background still helps me design reliable systems.",
       "about.city": "<strong>City:</strong> Cairo, Egypt",
       "about.phone": "<strong>Phone:</strong><span class=\"phone-numbers\" dir=\"ltr\"><a href=\"tel:+201555333183\">+20 155 533 3183</a><a href=\"tel:+201040799977\">+20 104 079 9977</a></span>",
       "about.email": "<strong>Email:</strong> <a href=\"https://outlook.live.com/mail/0/deeplink/compose?to=Muhammad.gamal.hamam@outlook.com&subject=Hello%20Muhammad\" target=\"_blank\" rel=\"noopener\">Muhammad.gamal.hamam@outlook.com</a>",
@@ -49,7 +49,7 @@
       "resume.title": "Resume",
       "resume.sub": "The full CV: career objective, core competencies, experience and education",
       "resume.objective": "Career Objective", "resume.competencies": "Core Competencies", "resume.education": "Education",
-      "resume.objectiveText": "Senior Software Engineer with 6+ years of experience in full stack .NET development, Flutter mobile applications, systems analysis, database design, and DevOps practices. Strong background in building scalable web and mobile solutions using ASP.NET Core, Entity Framework, Flutter, Dart, SQL Server, and modern software engineering practices. Skilled in clean code, problem solving, software architecture, Agile collaboration, and delivering reliable solutions across the full development lifecycle.",
+      "resume.objectiveText": "Senior Software Engineer with <span data-years-since=\"2020-06\">6+</span> years of experience in full stack .NET development, Flutter mobile applications, systems analysis, database design, and DevOps practices. Strong background in building scalable web and mobile solutions using ASP.NET Core, Entity Framework, Flutter, Dart, SQL Server, and modern software engineering practices. Skilled in clean code, problem solving, software architecture, Agile collaboration, and delivering reliable solutions across the full development lifecycle.",
       "resume.experience": "Experience",
       "resume.exp.dotnet1": "Designed and developed web applications using ASP.NET MVC, ASP.NET Core, Web API, Entity Framework, and SQL Server",
       "resume.exp.dotnet2": "Built backend services, implemented business logic, and supported database design and integration",
@@ -88,7 +88,7 @@
       "portfolio.inDevelopment": "In active development",
       "portfolio.clientProject": "Client project (code private)",
       "portfolio.showMore": "Show more",
-      "filter.all": "All", "filter.full": "Full-Stack", "filter.app": "Applications", "filter.front": "Front-End",
+      "filter.all": "All", "filter.full": "Full-Stack", "filter.console": "Console", "filter.app": "Applications", "filter.front": "Front-End",
       "blog.title": "Blog",
       "blog.sub": "Practical notes from real projects: C#, SQL Server, Flutter and DevOps",
       "blog.readmore": "Read article →",
@@ -138,9 +138,9 @@
       "hero.available": "متاح للعمل الحر", "hero.exp": "سنوات الخبرة",
       "hero.projects": "شاهد المشاريع", "hero.contact": "تواصل معي",
       "about.title": "نبذة عني",
-      "about.sub": "مهندس ملتزم، شغوف بالتعلم، أبحث عن فرصة كمهندس برمجيات تقودها التحديات والتعلم",
+      "about.sub": "مهندس ملتزم وشغوف بالتعلم، أبحث عن فرصة كمهندس برمجيات في بيئة عمل تقودها التحديات والتعلم المستمر",
       "about.role": "مهندس برمجيات | Full Stack .NET | Flutter",
-      "about.p1": "أنا محمد. بخبرة تتجاوز 6 سنوات، أبني أنظمة Full Stack .NET وتطبيقات Flutter بتحل مشاكل حقيقية، من تصميم قاعدة البيانات لحد الإطلاق وما بعده. بدأت في مجال الشبكات، وحصلت على CCNA و CCNP في فترة دراستي لهندسة الإلكترونيات والاتصالات وبعدها، قبل أن أنتقل إلى تطوير البرمجيات. وهي خلفية ما زالت تساعدني في تصميم أنظمة موثوقة.",
+      "about.p1": "أنا محمد. بخبرة تتجاوز <span data-years-since=\"2020-06\">6</span> سنوات، أبني أنظمة Full Stack .NET وتطبيقات Flutter بتحل مشاكل حقيقية، من تصميم قاعدة البيانات لحد الإطلاق وما بعده. بدأت في مجال الشبكات، وحصلت على CCNA و CCNP في فترة دراستي لهندسة الإلكترونيات والاتصالات وبعدها، قبل أن أنتقل إلى تطوير البرمجيات. وهي خلفية ما زالت تساعدني في تصميم أنظمة موثوقة.",
       "about.city": "<strong>المدينة:</strong> القاهرة، مصر",
       "about.phone": "<strong>الهاتف:</strong><span class=\"phone-numbers\" dir=\"ltr\"><a href=\"tel:+201555333183\">+20 155 533 3183</a><a href=\"tel:+201040799977\">+20 104 079 9977</a></span>",
       "about.email": "<strong>البريد الإلكتروني:</strong> <a href=\"https://outlook.live.com/mail/0/deeplink/compose?to=Muhammad.gamal.hamam@outlook.com&subject=Hello%20Muhammad\" target=\"_blank\" rel=\"noopener\">Muhammad.gamal.hamam@outlook.com</a>",
@@ -168,7 +168,7 @@
       "resume.title": "السيرة الذاتية",
       "resume.sub": "السيرة الذاتية كاملة: الهدف المهني، الكفاءات الأساسية، الخبرة، التعليم",
       "resume.objective": "الهدف المهني", "resume.competencies": "الكفاءات الأساسية", "resume.education": "التعليم",
-      "resume.objectiveText": "مهندس برمجيات بخبرة تتجاوز 6 سنوات في تطوير Full Stack باستخدام .NET، وتطبيقات Flutter للهواتف المحمولة، وتحليل النظم، وتصميم قواعد البيانات، وممارسات DevOps. أمتلك خبرة قوية في بناء حلول ويب وموبايل قابلة للتوسع باستخدام ASP.NET Core وEntity Framework وFlutter وDart وSQL Server، وفق أحدث ممارسات هندسة البرمجيات. متمكن من كتابة كود نظيف، وحل المشكلات، وتصميم المعماريات البرمجية، والعمل التعاوني وفق منهجية Agile، وتسليم حلول موثوقة عبر جميع مراحل دورة حياة التطوير.",
+      "resume.objectiveText": "مهندس برمجيات بخبرة تتجاوز <span data-years-since=\"2020-06\">6</span> سنوات في تطوير Full Stack باستخدام .NET، وتطبيقات Flutter للهواتف المحمولة، وتحليل النظم، وتصميم قواعد البيانات، وممارسات DevOps. أمتلك خبرة قوية في بناء حلول ويب وموبايل قابلة للتوسع باستخدام ASP.NET Core وEntity Framework وFlutter وDart وSQL Server، وفق أحدث ممارسات هندسة البرمجيات. متمكن من كتابة كود نظيف، وحل المشكلات، وتصميم المعماريات البرمجية، والعمل التعاوني وفق منهجية Agile، وتسليم حلول موثوقة عبر جميع مراحل دورة حياة التطوير.",
       "resume.experience": "الخبرة",
       "resume.exp.dotnet1": "تصميم وتطوير تطبيقات ويب باستخدام ASP.NET MVC و ASP.NET Core و Web API و Entity Framework و SQL Server",
       "resume.exp.dotnet2": "بناء خدمات خلفية، وتنفيذ منطق الأعمال، ودعم تصميم قواعد البيانات وتكاملها",
@@ -207,7 +207,7 @@
       "portfolio.inDevelopment": "قيد التطوير",
       "portfolio.clientProject": "مشروع عميل (الكود خاص)",
       "portfolio.showMore": "عرض المزيد",
-      "filter.all": "الكل", "filter.full": "Full-Stack", "filter.app": "تطبيقات", "filter.front": "واجهات",
+      "filter.all": "الكل", "filter.full": "متكامل", "filter.console": "كونسول", "filter.app": "تطبيقات", "filter.front": "واجهات",
       "blog.title": "المدونة",
       "blog.sub": "ملاحظات عملية من مشاريع حقيقية: C# و SQL Server و Flutter و DevOps",
       "blog.readmore": "اقرأ المقال ←",
@@ -256,12 +256,12 @@
     1: { tag: "C#", date: "Nov 2026", body:
       "<p>Clean Architecture is not about folders. It is about one rule: the inside of your system must never depend on the outside. Your business logic should not know whether data comes from SQL Server, a file, or an API, and it should not care.</p>" +
       "<p>In my .NET 11 systems I use four layers. <strong>Domain</strong> holds the entities and the rules that are true no matter what. <strong>Application</strong> holds the use cases: what the system does, step by step. <strong>Infrastructure</strong> holds the database, the email sender, the file storage, everything that can change. <strong>Presentation</strong> is the console menu, the API controller, or the UI, nothing more.</p>" +
-      "<p>Dependencies point inward only. Infrastructure depends on Application, Application depends on Domain, and Domain depends on nothing. That one rule is what makes a 94-table system like E-Commerce System still easy to change: when I replaced the discount logic, I changed one service, not fifty screens.</p>" +
+      "<p>Dependencies point inward only. Infrastructure depends on Application, Application depends on Domain, and Domain depends on nothing. That one rule is what makes a 94-table system like E-Commerce Management System still easy to change: when I replaced the discount logic, I changed one service, not fifty screens.</p>" +
       "<p>The practical test I use: can I swap SQL Server for an in-memory list and run the whole system without touching the business logic? If yes, the architecture is clean. If no, the leak is exactly where the pain will come from later.</p>" +
       "<p>Start small. You do not need a framework or a template. One folder per layer, interfaces between them, and the discipline to never let a controller talk to the database directly. That is 90% of Clean Architecture.</p>" ,
       ar: "<p>الـ Clean Architecture ليست مسألة مجلدات. إنها قاعدة واحدة: الجزء الداخلي من نظامك يجب ألا يعتمد أبدًا على الجزء الخارجي. منطق الأعمال لا يجب أن يعرف هل تأتي البيانات من SQL Server أم من ملف أم من API، ولا يجب أن يهتم.</p>" +
       "<p>في أنظمتي المبنية على .NET 11 أستخدم أربع طبقات. طبقة <strong>Domain</strong> تحتوي الكيانات والقواعد الصحيحة مهما حدث. طبقة <strong>Application</strong> تحتوي حالات الاستخدام: ما الذي يفعله النظام، خطوة بخطوة. طبقة <strong>Infrastructure</strong> تحتوي قاعدة البيانات ومرسل البريد والتخزين، كل ما يمكن أن يتغير. أما طبقة <strong>Presentation</strong> فهي قائمة الكونسول أو الـ API controller أو الواجهة، ولا شيء أكثر.</p>" +
-      "<p>الاعتماديات تشير إلى الداخل فقط. Infrastructure تعتمد على Application، وApplication تعتمد على Domain، وDomain لا تعتمد على شيء. هذه القاعدة الواحدة هي ما يجعل نظامًا من 94 جدولًا مثل E-Commerce System سهل التعديل: عندما استبدلت منطق الخصومات، غيّرت خدمة واحدة، وليس خمسين شاشة.</p>" +
+      "<p>الاعتماديات تشير إلى الداخل فقط. Infrastructure تعتمد على Application، وApplication تعتمد على Domain، وDomain لا تعتمد على شيء. هذه القاعدة الواحدة هي ما يجعل نظامًا من 94 جدولًا مثل E-Commerce Management System سهل التعديل: عندما استبدلت منطق الخصومات، غيّرت خدمة واحدة، وليس خمسين شاشة.</p>" +
       "<p>الاختبار العملي الذي أستخدمه: هل أستطيع استبدال SQL Server بقائمة في الذاكرة وتشغيل النظام كاملًا دون المساس بمنطق الأعمال؟ إن كانت الإجابة نعم، فالمعمارية نظيفة. وإن كانت لا، فمكان التسريب هو بالضبط المكان الذي سيأتي منه الألم لاحقًا.</p>" +
       "<p>ابدأ صغيرًا. لا تحتاج إطار عمل ولا قالبًا جاهزًا. مجلد واحد لكل طبقة، وواجهات (interfaces) بينها، والانضباط في ألا تدع controller يتحدث مع قاعدة البيانات مباشرة. هذا هو 90% من الـ Clean Architecture.</p>" },
     2: { tag: "SQL Server", date: "Nov 2026", body:
@@ -350,6 +350,7 @@
       var v = t(el.getAttribute("data-i18n"));
       if (v) el.innerHTML = v;
     });
+    if (window.__fillYears) window.__fillYears(); /* fill any [data-years-since] span just injected by a translation */
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       var v = t(el.getAttribute("data-i18n-ph"));
       if (v) { el.setAttribute("placeholder", v); el.setAttribute("aria-label", v); }
@@ -383,6 +384,7 @@
   var blogOpener = null;
   function closeBlog() {
     if (modal) modal.classList.remove("open");
+    document.body.style.overflow = ""; /* restore page scroll */
     if (blogOpener) { blogOpener.focus(); blogOpener = null; }
   }
   function openBlog(card) {
@@ -396,6 +398,7 @@
     modalBody.innerHTML = bodyHtml;
     blogOpener = card;
     modal.classList.add("open");
+    document.body.style.overflow = "hidden"; /* lock the page behind the modal */
     if (modalClose) modalClose.focus();
   }
   document.querySelectorAll(".blog-card").forEach(function (card) {
@@ -406,5 +409,15 @@
   });
   if (modalClose) modalClose.addEventListener("click", closeBlog);
   if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) closeBlog(); });
+  /* Focus trap: Tab cycles inside the modal instead of reaching the page behind it. */
+  if (modal) modal.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = modal.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    f = Array.prototype.filter.call(f, function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBlog(); });
 })();
