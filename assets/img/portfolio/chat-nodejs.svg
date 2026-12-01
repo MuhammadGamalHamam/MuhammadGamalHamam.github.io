@@ -88,12 +88,7 @@
 <circle cx="1100" cy="758" r="4" fill="#f5b942" opacity="0.7"/>
 <circle cx="1137" cy="758" r="4" fill="#22c55e" opacity="0.6"/>
 </g>
-<g id="layer-badge">
-<g class="bob">
-<rect x="90" y="190" width="224" height="70" rx="35" fill="#010101"/>
-<text x="202" y="236" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">Socket.IO</text>
-</g>
-</g>
+<g id="layer-badge" class="anim-bob"><rect x="90" y="190" width="264" height="70" rx="35" fill="#010101"/><rect x="90" y="190" width="264" height="70" rx="35" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.25"/><text x="222" y="236" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">Socket.IO</text></g>
 <g id="layer-live">
 <rect x="480" y="205" width="140" height="44" rx="22" fill="#ffffff" stroke="#22c55e" stroke-width="3"/>
 <circle cx="508" cy="227" r="10" fill="#22c55e"/>
