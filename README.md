@@ -62,6 +62,6 @@ Do **not** just double-click `index.html` and judge it, `file://` is not how Pag
 ## Customising
 
 - **Real project screenshots:** replace any `assets/img/portfolio/<slug>.svg` with a real image of the same name (`.jpg`/`.png`, then update the `img` field for that project in `assets/js/data.js` to match). No code change beyond the file name.
-- **Featured projects:** PrimeEcommerce V5, BankSystem and Cliniquoo have no public GitHub link yet. Add the repo URL in `assets/js/data.js` (the `link` field of that project) when you publish them; the card then shows the GitHub link instead of the "In active development" pill.
+- **Featured projects:** E-Commerce System, BankSystem and Cliniquoo have no public GitHub link yet. Add the repo URL in `assets/js/data.js` (the `link` field of that project) when you publish them; the card then shows the GitHub link instead of the "In active development" pill.
 - **Contact form:** it posts to a Google Apps Script web app that emails Muhammad.gamal.hamam@outlook.com (sender: mohamed.gamal1586@gmail.com). The form `action` in `index.html` holds the `/exec` URL, if you ever redeploy the script, update that URL. Messages sometimes land in Outlook Junk. Mark them Not Junk and add the Gmail sender to Safe Senders.
 - **Theme:** the first visit follows the browser (`prefers-color-scheme`); the moon/sun button stores the choice in `localStorage` (`MG-Theme`).
