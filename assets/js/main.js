@@ -55,6 +55,7 @@
     if (!box) return;
     box.innerHTML = "";
     DATA.projects.forEach(function (p) {
+      if (p.hidden) return; /* disabled (hidden) projects stay in data.js with all their content, but do not render; remove hidden: true to show one again */
       var card = mkEl("article", "portfolio-item filter-" + p.cat);
       var wrap = mkEl("div", "portfolio-wrap");
       wrap.appendChild(projectVisual(p));
